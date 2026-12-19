@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Environment variables & secrets (keep .env.example tracked)
+.env
+.env.*
+!.env.example
+
+# Build outputs & TypeScript caches
+dist/
+build/
+*.tsbuildinfo
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Local uploads (images must go to Cloudinary, never local disk)
+uploads/
+
+# Vite & editor caches
+.vite/
+.cache/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+
+# OS files (Windows & macOS)
+Thumbs.db
+Desktop.ini
+.DS_Store
