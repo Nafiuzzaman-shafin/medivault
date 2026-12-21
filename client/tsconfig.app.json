@@ -22,9 +22,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": [
-    "src",
-    "../server/src/routes/config",
-    "../server/src/routes/middleware"
-  ]
+  "include": ["src"]
 }

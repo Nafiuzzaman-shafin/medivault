@@ -6,7 +6,7 @@ import { z } from "zod";
 import { pool } from "../config/db";
 import { AUTH_COOKIE_NAME, getJwtSecret } from "../middleware/auth";
 import { issueCsrfToken } from "../middleware/csrf";
-import { AuthUser } from "../middleware/auth";
+import { AuthUser } from "../types/auth";
 export const registerSchema = z.object({
   name: z
     .string()

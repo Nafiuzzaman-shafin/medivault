@@ -2,7 +2,7 @@ import { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
 import { RowDataPacket } from "mysql2";
 import { pool } from "../config/db";
-import { AuthUser, UserRole } from "../../../../client/src/types/auth";
+import { AuthUser, UserRole } from "../types/auth";
 
 export const AUTH_COOKIE_NAME = "medivault_token";
 

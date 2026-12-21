@@ -7,11 +7,3 @@ export interface AuthUser {
   role: UserRole;
   phone: string | null;
 }
-
-declare global {
-  namespace Express {
-    interface Request {
-      user?: AuthUser;
-    }
-  }
-}
