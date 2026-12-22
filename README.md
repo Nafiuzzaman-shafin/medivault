@@ -144,78 +144,88 @@ medivault/
 ### 1. Clone the Repository
 
 ```bash
-git clone [https://github.com/Nafiuzzaman-shafin/medivault.git](https://github.com/Nafiuzzaman-shafin/medivault.git)
+git clone https://github.com/Nafiuzzaman-shafin/medivault.git
 cd medivault
 ```
 
-### 2. Create & Import the MySQL Database
+### 2. One-Command Setup (Recommended)
 
-1. Start **Apache** and **MySQL** in the XAMPP Control Panel.
-2. Open `http://localhost/phpmyadmin` and create a new database named **`medivault`** (`utf8mb4_unicode_ci`).
-3. Import `database/schema.sql` first, then `database/seed.sql`.
-
-_(Alternatively, import via PowerShell on Windows:)_
-
-```powershell
-Get-Content database\schema.sql -Raw | C:\xampp\mysql\bin\mysql.exe -u root medivault
-Get-Content database\seed.sql -Raw | C:\xampp\mysql\bin\mysql.exe -u root medivault
-```
-
-### 3. Configure Environment Variables
-
-Create `server/.env` (using `server/.env.example` as reference):
-
-```env
-PORT=5000
-NODE_ENV=development
-
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_USER=root
-DB_PASSWORD=
-DB_NAME=medivault
-
-JWT_SECRET=replace_with_a_strong_random_string_at_least_32_chars
-CLOUDINARY_URL=cloudinary://YOUR_API_KEY:YOUR_API_SECRET@YOUR_CLOUD_NAME
-```
-
-### 4. Install Dependencies
+Make sure **XAMPP MySQL** is running, then run a single command from the root `medivault/` folder:
 
 ```bash
-# Root tools (concurrently)
-npm install
-
-# Backend dependencies
-cd server
-npm install
-
-# Seed demo accounts (hashed with bcryptjs)
-npm run seed:users
-cd ..
-
-# Frontend dependencies (once client/ is scaffolded)
-cd client
-npm install
-cd ..
+npm run setup
 ```
 
-### 5. Run the Application
+This automatically:
+1. Installs dependencies in the root, `server/`, and `client/` folders
+2. Creates `server/.env` from `server/.env.example` with a generated `JWT_SECRET` (keeps any existing `server/.env` untouched)
+3. Creates the `medivault` MySQL database (if missing) and imports `database/schema.sql` + `database/seed.sql`
+4. Seeds the demo Admin and Customer accounts (`seed:users`, idempotent)
+
+> To wipe and re-import the database from scratch at any time, run: `npm run setup:reset-db`
+> To enable prescription & medicine image uploads, set your real `CLOUDINARY_URL` inside `server/.env`.
+
+### 3. Run the Application
 
 From the root `medivault/` directory:
 
 ```bash
-npm run dev
+npm start
 ```
 
-Or run the backend standalone during API development:
-
-```bash
-cd server
-npm run dev
-```
+(`npm run dev` does the same thing — starts the **backend first**, waits until `/api/health` is ready, and **then starts the frontend**.)
 
 - **Backend API:** `http://localhost:5000` (Health check: `http://localhost:5000/api/health`)
 - **Frontend App:** `http://localhost:5173` (proxies `/api/*` automatically to port `5000`)
+
+### Useful Root Scripts
+
+| Command                | Action                                                                   |
+| :--------------------- | :----------------------------------------------------------------------- |
+| `npm run setup`        | One-command setup: install deps, create `.env`, init DB & seed accounts  |
+| `npm run setup:reset-db` | Same as setup, but resets the database from `schema.sql` and `seed.sql` |
+| `npm start` / `npm run dev` | Starts backend first, waits for `/api/health`, then starts frontend |
+| `npm run dev:server`   | Starts only the Express API (`server/`)                                  |
+| `npm run dev:client`   | Starts only the Vite React app (`client/`)                               |
+
+<details>
+<summary><strong>Manual Setup (Alternative)</strong></summary>
+
+1. Start **Apache** and **MySQL** in the XAMPP Control Panel.
+2. Create a database named **`medivault`** (`utf8mb4_unicode_ci`) in phpMyAdmin and import `database/schema.sql`, then `database/seed.sql`:
+
+   ```powershell
+   Get-Content database\schema.sql -Raw | C:\xampp\mysql\bin\mysql.exe -u root medivault
+   Get-Content database\seed.sql -Raw | C:\xampp\mysql\bin\mysql.exe -u root medivault
+   ```
+
+3. Copy `server/.env.example` to `server/.env` and fill in your values:
+
+   ```env
+   PORT=5000
+   NODE_ENV=development
+
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_USER=root
+   DB_PASSWORD=
+   DB_NAME=medivault
+
+   JWT_SECRET=replace_with_a_strong_random_string_at_least_32_chars
+   CLOUDINARY_URL=cloudinary://YOUR_API_KEY:YOUR_API_SECRET@YOUR_CLOUD_NAME
+   ```
+
+4. Install dependencies and seed demo users:
+
+   ```bash
+   npm install
+   cd server && npm install && npm run seed:users && cd ..
+   cd client && npm install && cd ..
+   ```
+
+5. Start both apps with `npm start` (or run `cd server && npm run dev` standalone).
+
+</details>
 
 ### Useful Scripts (`server/`)
 
