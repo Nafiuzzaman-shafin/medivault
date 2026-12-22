@@ -5,6 +5,8 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
+    "setup": "node scripts/setup.js",
+    "setup:reset-db": "node scripts/setup.js --reset-db",
     "dev": "concurrently -k -n server,client -c green,cyan \"npm run dev --prefix server\" \"node scripts/wait-for-backend.js && npm run dev --prefix client\"",
     "start": "npm run dev",
     "dev:server": "npm run dev --prefix server",
